@@ -145,6 +145,14 @@
         width="840"
       />
     </a>
+    <br />
+    <a href="https://ko-fi.com/master3307">
+      <img
+        src="./data/link-kofi.svg"
+        alt="Ko-fi: support my projects"
+        width="840"
+      />
+    </a>
   </p>
 </details>
 
