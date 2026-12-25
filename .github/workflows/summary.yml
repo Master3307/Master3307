@@ -7,6 +7,7 @@ on:
       - "**"
     paths-ignore:
       - "data/stats/*.svg"
+      - "data/themes/**"
   schedule:
     # Every 6 hours, at minute 17 UTC.
     - cron: "17 */6 * * *"
@@ -78,11 +79,15 @@ jobs:
       - name: Optimize generated SVGs
         run: pnpm optimize:stats
 
-      - name: Validate optimized SVGs
+      - name: Generate light and dark versions
+        run: pnpm generate:themes
+
+      - name: Validate SVGs and README images
         run: |
           set -euo pipefail
 
           python3 - <<'PY'
+          import re
           import xml.etree.ElementTree as ET
           from pathlib import Path
 
@@ -99,9 +104,16 @@ jobs:
               "updated.svg",
           )
 
-          for filename in expected:
-              path = directory / filename
+          paths = {directory / filename for filename in expected}
+          paths.update(Path("data/themes").rglob("*.svg"))
+          paths.update(
+              Path(match)
+              for match in re.findall(
+                  r'"\./(data/[^"]+\.svg)"', Path("README.md").read_text("utf-8")
+              )
+          )
 
+          for path in sorted(paths):
               if not path.is_file() or path.stat().st_size == 0:
                   raise SystemExit(f"Missing or empty SVG: {path}")
 
@@ -136,7 +148,8 @@ jobs:
             data/stats/time.svg \
             data/stats/wakatime.svg \
             data/stats/recent.svg \
-            data/stats/updated.svg
+            data/stats/updated.svg \
+            data/themes
 
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"

@@ -6,7 +6,8 @@
       "generate:stats": "bash scripts/stats.sh",
       "generate:recent": "node scripts/recent.mjs",
       "optimize:stats": "svgo --config scripts/svgo.config.mjs --folder data/stats --output data/stats",
-      "generate:profile": "pnpm generate:stats && pnpm generate:recent && pnpm optimize:stats"
+      "generate:themes": "node scripts/themes.mjs",
+      "generate:profile": "pnpm generate:stats && pnpm generate:recent && pnpm optimize:stats && pnpm generate:themes"
     },
     "devDependencies": {
       "github-profile-summary-cards": "github:vn7n24fzkq/github-profile-summary-cards#release",
