@@ -96,6 +96,9 @@ fi
 
 mkdir -p "$TEMP_DIR/cards"
 
+# Berlin is UTC+1 in winter and UTC+2 in summer.
+UTC_OFFSET="$(TZ=Europe/Berlin date +%-:::z)"
+
 generate_card() {
   local endpoint="$1"
   local key="$2"
@@ -116,7 +119,7 @@ generate_card() {
     --data-urlencode "theme=zenburn" \
     --data-urlencode "animation=load" \
     --data-urlencode "duration=1.3" \
-    --data-urlencode "utcOffset=2" \
+    --data-urlencode "utcOffset=${UTC_OFFSET#+}" \
     --data-urlencode "title_color=dc8add" \
     --data-urlencode "text_color=8e58d4" \
     --data-urlencode "bg_color=00000000" \
