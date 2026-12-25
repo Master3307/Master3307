@@ -11,6 +11,6 @@
     "devDependencies": {
       "github-profile-summary-cards": "github:vn7n24fzkq/github-profile-summary-cards#release",
       "svgo": "^4.1.0",
-      "tsx": "4.19.4"
+      "tsx": "4.23.16"
     }
   }
